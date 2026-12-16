@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #F7F5FC, #EAE1F7);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    color: #302746;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(70, 48, 105, 0.12);
+}
+
+.logo {
+    display: block;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #49336F;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #9676C8;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+    color: #302746;
+}
+
+.heading p {
+    font-size: 13px;
+    color: #827891;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #49336F;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #E3DCEC;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    color: #302746;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #9676C8;
+    box-shadow: 0 0 0 3px rgba(150, 118, 200, 0.12);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #65458F;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 8px;
+}
+
+.login-btn:hover {
+    background: #49336F;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.error {
+    background: #FCE9ED;
+    color: #B83E59;
+}
+
+.register-link {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+    color: #827891;
+}
+
+.register-link a {
+    color: #7959B5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 23px;
+    font-size: 12px;
+    color: #9279B8;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+}

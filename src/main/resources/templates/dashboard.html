@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaperTrail | Dashboard</title>
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">Paper<span>Trail.</span></div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+            <a href="/dashboard" class="active">▦ Dashboard</a>
+            <a href="/documents">My Documents</a>
+            <a href="#">▧ Workspaces</a>
+            <a href="#">↗ Shared with Me</a>
+        </nav>
+
+        <p class="menu-heading">WORKFLOW</p>
+
+        <nav class="sidebar-menu">
+            <a href="#">◷ Reviews</a>
+            <a href="#">✓ Approvals</a>
+            <a href="#">☷ Activity Log</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">⚙ Settings</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's what's happening in your workspace.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <input type="search"
+                       placeholder="Search documents..."
+                       onkeydown="if(event.key === 'Enter') window.location.href='/documents?keyword=' + encodeURIComponent(this.value)">
+
+                <button class="notification">♧</button>
+
+                <div class="profile">
+                    <div class="avatar">U</div>
+                    <div>
+                        <strong th:text="${fullName}">User Name</strong>
+                        <small>Workspace Member</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <span class="welcome-tag">YOUR WORKSPACE</span>
+
+                <h1>Everything in one place.</h1>
+
+                <p>Manage documents, collaborate with your team and track approvals.</p>
+            </div>
+
+            <a href="/documents" class="create-btn">+ Upload Document</a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Total Documents</p>
+                <h2 th:text="${totalDocuments}">0</h2>
+                <small>Documents in your workspace</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>Pending Reviews</p>
+                <h2>0</h2>
+                <small>Waiting for review</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Approved Documents</p>
+                <h2>0</h2>
+                <small>Successfully approved</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▧</div>
+                <p>Active Workspaces</p>
+                <h2>0</h2>
+                <small>Collaborative workspaces</small>
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENTS AND ACTIVITY -->
+        <section class="content-grid">
+
+            <!-- RECENT DOCUMENTS -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Documents</h3>
+                        <p>Your recently uploaded documents</p>
+                    </div>
+
+                    <a href="/documents">View All →</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>DOCUMENT</th>
+                            <th>OWNER</th>
+                            <th>STATUS</th>
+                            <th>LAST UPDATED</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="doc : ${recentDocuments}">
+
+                            <td>
+                                <span class="file-icon"
+                                      th:text="${doc.file_type}">FILE</span>
+
+                                <span th:text="${doc.document_name}">
+                                    Document
+                                </span>
+                            </td>
+
+                            <td th:text="${fullName}">Owner</td>
+
+                            <td>
+                                <span class="badge approved">Uploaded</span>
+                            </td>
+
+                            <td th:text="${doc.uploaded_at}">Date</td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(recentDocuments)}">
+                            <td colspan="4">No documents uploaded yet.</td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p>Latest workspace updates</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot purple-dot"></span>
+                    <div>
+                        <strong>Document management</strong>
+                        <p>You can upload and manage your documents.</p>
+                        <small>PaperTrail</small>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot orange-dot"></span>
+                    <div>
+                        <strong>Document search</strong>
+                        <p>Find documents using their names.</p>
+                        <small>PaperTrail</small>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot green-dot"></span>
+                    <div>
+                        <strong>Download documents</strong>
+                        <p>Download your uploaded files.</p>
+                        <small>PaperTrail</small>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot blue-dot"></span>
+                    <div>
+                        <strong>Document security</strong>
+                        <p>Your documents are associated with your account.</p>
+                        <small>PaperTrail</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-actions">
+
+            <h3>Quick Actions</h3>
+
+            <div class="quick-action-grid">
+                <a href="/documents">＋ Upload Document</a>
+                <a href="#">▧ Create Workspace</a>
+                <a href="#">◷ Review Documents</a>
+                <a href="#">✓ Manage Approvals</a>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 PaperTrail. Every Document Has a Story.
+            Every Workflow Has a Path.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
